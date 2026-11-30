@@ -27,7 +27,7 @@ help:
 
 # run main.py as module
 run:
-	python -m main
+	python3 -m main
 
 # run tests using 'pytest', alternative: python -m unittest -v tests
 tests:
@@ -40,7 +40,7 @@ dist: clean
 	pytest && \
 		rm -rf $(DIST) && \
 		mkdir -p $(DIST) && \
-		python -m build --sdist --outdir $(DIST) && \
+		python3 -m build --sdist --outdir $(DIST) && \
 		make docs DOCS_BUILD=$(DIST) && \
 		echo created artifact: $(ARTIFACT)
 
