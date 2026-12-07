@@ -109,7 +109,7 @@ def main():
     # Challenge 6.1, Find all in medium set
     if 61 in run_choices:
         print(f'\nlist({len(lst)}): {lst}\n\\\\')
-        n = 101 + 201 + 167     469 -> [[179, 290], [101, 167, 201]]
+        n = 101 + 201 + 167     # 469 -> [[179, 290], [101, 167, 201]]
         all = n1.find_all_sums(n, lst)
         for i, s in enumerate(all):
             print(f' {i+1:2}: find_all_sums({sum(s)}) -> {s}')
@@ -122,12 +122,12 @@ def main():
     #     136, 751, 583, 536, 293, 493, 431, 780, 563, 703,
     #     400, 618, 397, 320, 513, 708, 319, 317, 685, 347,
     #     758, 439, 145, 378, 158, 384, 551, 110, 408, 648,
-    #     847, 498,  50,  19,     64 numbers
+    #     847, 498,  50,  19,     # 64 numbers
     # ]
     # Challenge 7, Hard problem finding numbers
     if 7 in run_choices:
         print(f'\nlist({len(lst)}) with {len(lst)} numbers.\n\\\\')
-        n = 101 + 201 + 167     469
+        n = 101 + 201 + 167     # 469
         all = n1.find_all_sums(n, lst)
         #
         sort_cpm = lambda x, y: -1 if len(x) < len(y) else 1 if len(x) > len(y) else \

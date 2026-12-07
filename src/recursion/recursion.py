@@ -25,14 +25,6 @@ class Recursion:
 
 
     def sum(self, _numbers) -> int:
-        """
-        Return sum of numbers using recursion.
-        Follow steps:
-        1. Return 0 for an empty list of numbers.
-        2. Split the problem by removing the first         2. Splim the list leaving `r` as remaining list (sub-problem).
-        3. Invoke `sum(r)` recursively on the remaining list.
-        4. Combine the result for the sub-problem with the first number `n1`: `return n1 + sum(r)`.
-        """
         if not _numbers:
             return 0
         n1, r = _numbers[0], _numbers[1:]
@@ -40,85 +32,90 @@ class Recursion:
 
 
     def fib(self, _n) -> int:
-        """
-                                                                 =8                                                                  return 0
+        if _n <= 0:
+            return 0
         if _n == 1:
             return 1
         return self.fib(_n - 1) + self.fib(_n - 2)
 
 
-    def fib_memo(self, _n, me    def fib_memo(self, _n, me    def fib_memo(selfof n-th Fibonacci number using memoization.
-        - input: n=8
-           utput: 21
-        """
+    def fib_memo(self, _n, memo=None) -> int:
         if memo is None:
             memo = {0: 0, 1: 1}
         if _n in memo:
-            return me            return me            return me      memo) + self.fib_memo(_n - 2, memo)
+            return memo[_n]
+        memo[_n] = self.fib_memo(_n - 1, memo) + self.fib_memo(_n - 2, memo)
         return memo[_n]
 
 
     def fib_gen(self, _n):
-        """
-        Return a generator object that yields two lists, one with n and the
-        other with corresponding fib(n).
-        input: n=16
-        output: generator object that produces:
-        .. c        .. c        .. 3, 4, 5, 6, 7, 8, 9, 10        .. c        .. c        .. 3, 4,de-block::  [0, 1, 1, 2, 3, 5, 8, 13        .. c        .. c    37        .87])
-        """
         memo = {0: 0, 1: 1}
         ns = list(range(_n + 1))
         fibs = [self.fib_memo(i, memo) for i in ns]
         yield (ns, fibs)
 
 
-    def perm(self, _numbers)     def perm(self, _numbers)     def perm(selfn (all     def perm(self, _numbers)     def perm(self, _numbers)     def perm(selfn (all     def perm(self, _numbers)     def pe 3    def perm(self 1,     def perm(self,     """
-                             :
+    def perm(self, _numbers) -> list:
+        if len(_numbers) == 0:
             return [[]]
         if len(_numbers) == 1:
-        if len(_numbers) == 1:
-  def perm(self, _numbers)     def perm(selfn (all     def perm(self, _nmbers[1]], [_numbers[1], _numbers[0]]]
+            return [[_numbers[0]]]
+        if len(_numbers) == 2:
+            return [[_numbers[0], _numbers[1]], [_numbers[1], _numbers[0]]]
 
         res = []
-        fo        fo        fo        fo        fo        fo        fo        fo    _numbers[:i] + _numbers[i + 1:]
+        for i in range(len(_numbers)):
+            n1 = _numbers[i]
+            r = _numbers[:i] + _numbers[i + 1:]
             for p in self.perm(r):
                 res.append([n1] + p)
         return res
 
 
     def pset(self, _numbers) -> list:
-        """
-        Return powerset (set of all subsets) for a given input list.
-        - input: [1, 2, 3]
-        - output:         - [[        - output:         [1        - output:         - [    """
         if not _numbers:
-            return [[]]            return [[]]rs[0], _numbers[1:]
+            return [[]]
+        n1, r = _numbers[0], _numbers[1:]
         sub_pset = self.pset(r)
         return sub_pset + [[n1] + s for s in sub_pset]
 
 
     def find(self, _numbers, match_func) -> list:
-        """
-        Return list of elements n for which match_func(n) evaluates True.
-        """
-        """
-rn list of elemen        return []
+        if not _numbers:
+            return []
         n1, r = _numbers[0], _numbers[1:]
         head = [n1] if match_func(n1) else []
         return head + self.find(r, match_func)
 
 
-    def find_adjacent(self, pair, _numbers, _    def find_a       def find_adjacent(self, pair, _numbers, _    def find_a       def find_adjacent(self, pair, _numbers, _    deen(pair) or not pair:
+    def find_adjacent(self, pair, _numbers, _i=0) -> list:
+        if len(_numbers) < len(pair) or not pair:
             return []
         head = [_i] if _numbers[:len(pair)] == pair else []
-        return head + self.find_adjacent(p        return head + self.find_adjacent(p        return head + sel->        return head + sel          return head + self.find_adjacent(p        return head + self.find_adjacent(p        .
-        """
-        def _h        def _h        def _h        def _h        def _h         return acc
-            curr, rest            curr, rest            curr, rest                         curr, rest            curr, rest  = sorted([target, curr])
-                if pair not in acc:
-                    acc.appen                      en                    acc.appen _helper(rest, seen, acc)
+        return head + self.find_adjacent(pair, _numbers[1:], _i + 1)
 
-        return _helpe        return _helpe        return _helpe ums        return _helpe        return _helpe               return _helpe        return _helpe        return _helpe ums        return _helpe        return _helpe               return _helpe        return _helpe        return _helpe ums        retorted(_numbers, reverse=True)
+
+    def find_pairs(self, n, _numbers) -> list:
+        def _helper(nums, seen, acc):
+            if not nums:
+                return acc
+            curr, rest = nums[0], nums[1:]
+            target = n - curr
+            if target in seen:
+                pair = sorted([target, curr])
+                if pair not in acc:
+                    acc.append(pair)
+            seen.add(curr)
+            return _helper(rest, seen, acc)
+
+        return _helper(_numbers, set(), [])
+
+
+    def find_all_sums(self, n, _numbers) -> list:
+        if n <= 0 or not _numbers:
+            return []
+
+        nums = sorted(_numbers, reverse=True)
         res = []
         seen = set()
 
@@ -137,6 +134,8 @@ rn list of elemen        return []
                 _backtrack(idx + 1, remaining - nums[idx], path)
                 path.pop()
 
+            _backtrack(idx + 1, remaining, path)
 
-               path.pop()
-idx +remaidx +remaidx +remaidx +remaidx +remaidx +remaidx +remaidx +remaidx +remaidx +remaidx +remaidx +remaidx +rturn res
+        _backtrack(0, n, [])
+        res.sort(key=lambda x: (len(x), sorted(x)))
+        return res
