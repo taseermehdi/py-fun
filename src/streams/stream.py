@@ -60,33 +60,22 @@ class Stream:
 
             # create new data for next __Stream_op instance from current instance
             # data: self.__data
-            new_data = self.__data      # <-- compute mapped data here
-
-            # create new __Stream_op instance with new stream data
-            new_stream_op_instance = self.__new(new_data)
-            return new_stream_op_instance
+            new_data = [map_func(d) for d in self.__data]
+            return self.__new(new_data)
 
 
         def reduce(self, reduce_func=lambda compound, d : compound + d, start=0) -> any:
             # terminal function that returns single value compounded by reduce_func
             #
-            compound = 0                # <-- compute compound result here
-
+            compound = start
+            for d in self.__data:
+                compound = reduce_func(compound, d)
             return compound
 
 
-        def sort(self, comperator_func=lambda n1, n2 : -1 if n1 < n2 else 1):
-            # return new __Stream_op instance that passes stream sorted by
-            # comperator_func
-            #
-            # create new data for next __Stream_op instance from current instance
-            # data: self.__data
-            new_data = self.__data      # <-- compute new data here
-
-            # create new __Stream_op instance with new stream data
-            new_stream_op_instance = self.__new(new_data)
-            return new_stream_op_instance
-
+        def sort(self, comperator_func=lambda n1, n2 : -1 if n1 < n2 else (1 if n1 > n2 else 0)):
+            new_data = sorted(self.__data, key=cmp_to_key(comperator_func))
+            return self.__new(new_data)
 
         def cond(self, cond: bool, conditional):
             # return same __Stream_op instance or apply conditional function
