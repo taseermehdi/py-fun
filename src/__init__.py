@@ -2,4 +2,4 @@
 # first time from another module. It is good practice to not include logic
 # in __init__.py, but what is exported from the package.
 # 
-from .streams import Stream, main
+from .graphdata import main
